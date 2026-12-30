@@ -10,6 +10,8 @@ const CHARACTER = ".character";
 const KANJI = ".kanji";
 const READING = ".reading";
 const RESULT = "#result";
+const COPY_BUTTON = "#copy-button";
+const COPY_STATUS = "#copy-status";
 
 const read = (name) => Deno.readTextFileSync(new URL(name, import.meta.url));
 
@@ -73,6 +75,25 @@ class Page {
 
 	resultLines() {
 		return this.document.querySelector(RESULT).innerHTML.split("<br>").slice(0, -1);
+	}
+
+	copyEnabled() {
+		return !this.document.querySelector(COPY_BUTTON).disabled;
+	}
+
+	copyStatus() {
+		return this.document.querySelector(COPY_STATUS).textContent;
+	}
+
+	// writeText をクリップボードへの書き込み処理の代わりにして、コピーボタンを押す
+	async copy(writeText) {
+		// jsdom には navigator.clipboard がない
+		Object.defineProperty(this.window.navigator, "clipboard", {
+			value: { writeText },
+			configurable: true,
+		});
+		this.document.querySelector(COPY_BUTTON).click();
+		await new Promise((resolve) => setTimeout(resolve));
 	}
 }
 Deno.test("開いた直後に、入力欄の初期値が変換されている", async () => {
@@ -167,4 +188,39 @@ Deno.test("音読みを選んだ後に矢印キーなどを押しても、選択
 	for (const key of ["ArrowLeft", "ArrowRight", "Shift", "Tab"]) page.pressKey(key);
 	assert.deepEqual(page.selected(), ["ボ", "エキ"]);
 	assert.deepEqual(page.resultLines(), ["貿易 ボエキ"]);
+});
+
+Deno.test("コピーボタンは、すべての漢字の音読みを選ぶまで押せない", async () => {
+	const page = await openPage();
+	assert.equal(page.copyEnabled(), true);
+	page.type("貿易");
+	assert.equal(page.copyEnabled(), false);
+	page.choose(1, "エキ");
+	assert.equal(page.copyEnabled(), true);
+	for (const text of ["", "峠 山"]) {
+		page.type(text);
+		assert.equal(page.copyEnabled(), false);
+	}
+});
+
+Deno.test("コピーボタンで結果をコピーし、選び直すとメッセージを消す", async () => {
+	const page = await openPage();
+	const copied = [];
+	const writeText = async (text) => { copied.push(text); };
+	page.type("貿易 山川");
+	page.choose(1, "エキ");
+	await page.copy(writeText);
+	assert.deepEqual(copied, ["貿易 ボエキ\n山川 サンセン"]);
+	assert.equal(page.copyStatus(), "コピーしました");
+
+	page.choose(1, "イ");
+	assert.equal(page.copyStatus(), "");
+	await page.copy(writeText);
+	assert.deepEqual(copied, ["貿易 ボエキ\n山川 サンセン", "貿易 ボイ\n山川 サンセン"]);
+});
+
+Deno.test("コピーに失敗したら、そのことを表示する", async () => {
+	const page = await openPage();
+	await page.copy(async () => { throw new Error("書き込み不可"); });
+	assert.equal(page.copyStatus(), "コピーできませんでした");
 });

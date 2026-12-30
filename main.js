@@ -11,6 +11,7 @@ function ready()
 	$("form").onsubmit=(function(){main(); return false;});
 	$("source-text").oninput = main;
 	$("convert-button").onclick = main;
+	$("copy-button").onclick = copyResult;
 	main();
 }
 
@@ -74,5 +75,20 @@ function updateResult()
 	if (text) {
 		for (const line of text.split("\n"))
 			resultElement.append(line, document.createElement("br"));
+	}
+
+	$("copy-button").disabled = text === "";
+	$("copy-status").textContent = "";
+}
+
+async function copyResult()
+{
+	const copyStatusElement = $("copy-status");
+	try {
+		await navigator.clipboard.writeText(formatResult(wordStates));
+		copyStatusElement.textContent = "コピーしました";
+	} catch (error) {
+		console.error(error);
+		copyStatusElement.textContent = "コピーできませんでした";
 	}
 }

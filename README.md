@@ -7,6 +7,8 @@
 ## 使い方
 [熟語変換器](https://leque.github.io/shukugyo-henkwan-ki/index.html)にアクセス、熟語を入れて「Henkwan」を押そう
 
+すべての字の音読みを選ぶと、「結果をコピー」で熟語と音読みの組をコピーできます。
+
 ## データの更新
 `readings.js` は、CSV から `generate.js` で生成したファイルです。作り直すには、上記の CSV をこのフォルダーに置き（Git の管理対象外です）、[Deno](https://deno.com/) で次を実行してください。
 

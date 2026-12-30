@@ -7,7 +7,7 @@
   <script src="converter.js"></script>
   <script src="main.js"></script>
   <link rel="stylesheet" type="text/css" href="style.css">
-  <link rel="stylesheet" href="http://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 <body lang="ja" onload="ready()">
 <div class="all">
@@ -17,11 +17,15 @@
     <div>
       <form id="form">
       <input type="text" id="source-text" value="日本漢音 熟語変換器" placeholder="熟語を入力してください" autocomplete="off" />
-      <a id="convert-button">Henkwan <span class="ion-arrow-down-c"></span></a>
+      <a id="convert-button">Henkwan <span class="bi bi-arrow-return-left"></span></a>
       </form>
     </div>
     <div id="reading-choices" style="margin-top:20px;"></div>
     <div id="result"></div>
+    <div>
+      <button type="button" id="copy-button" disabled>結果をコピー <span class="bi bi-copy"></span></button>
+      <span id="copy-status" role="status"></span>
+    </div>
   </div>
   <hr>
   <a href="https://github.com/leque/shukugyo-henkwan-ki">View on Github</a>
