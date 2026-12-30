@@ -42,6 +42,8 @@ hr {
 }
 
 #source-text {
+  box-sizing: border-box;
+  max-width: 100%;
   font-size: 1.2em;
   border-radius: 15px;
   padding: 3px 10px;
@@ -113,4 +115,14 @@ hr {
   color: #fff; 
   background-color: #7ce;
   border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .all {
+    width: auto;
+    margin: 10px;
+    padding: 20px 10px;
+  }
+
+  .converter { margin: 20px 10px; }
 }
