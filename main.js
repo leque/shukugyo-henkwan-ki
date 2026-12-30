@@ -6,9 +6,7 @@ let wordStates = [];
 
 function $(id) { return document.getElementById(id); }
 
-$("form").onsubmit=(function(){main(); return false;});
 $("source-text").oninput = main;
-$("convert-button").onclick = main;
 $("copy-button").onclick = copyResult;
 main();
 

@@ -5,7 +5,6 @@ import { Buffer } from "node:buffer";
 import { JSDOM, ResourceLoader } from "npm:jsdom@27";
 
 const INPUT = "#source-text";
-const CONVERT_BUTTON = "#convert-button";
 const WORD = "#reading-choices > .word";
 const CHARACTER = ".character";
 const KANJI = ".kanji";
@@ -173,21 +172,6 @@ Deno.test("音読みが見つからない漢字は 😞 を表示し、結果を
 	assert.deepEqual(page.choices(), [[["峠", []]], [["山", ["サン"]]]]);
 	assert.match(page.document.querySelector(CHARACTER).textContent, /😞/);
 	assert.deepEqual(page.resultLines(), []);
-});
-
-Deno.test("変換ボタンと Enter でも変換する", async () => {
-	const page = await openPage();
-	const input = page.document.querySelector(INPUT);
-
-	input.value = "山";
-	page.document.querySelector(CONVERT_BUTTON).click();
-	assert.deepEqual(page.resultLines(), ["山 サン"]);
-
-	input.value = "川";
-	const submit = new page.window.Event("submit", { bubbles: true, cancelable: true });
-	page.document.querySelector("form").dispatchEvent(submit);
-	assert.deepEqual(page.resultLines(), ["川 セン"]);
-	assert.equal(submit.defaultPrevented, true);
 });
 
 Deno.test("音読みを選んだ後に矢印キーなどを押しても、選択は消えない", async () => {
