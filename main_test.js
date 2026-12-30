@@ -1,7 +1,8 @@
 // 実行方法: deno test --allow-read --allow-env
 // index.html をスクリプトごと jsdom で開き、画面の操作と表示を確かめる。
 import assert from "node:assert/strict";
-import { JSDOM } from "npm:jsdom@27";
+import { Buffer } from "node:buffer";
+import { JSDOM, ResourceLoader } from "npm:jsdom@27";
 
 const INPUT = "#source-text";
 const CONVERT_BUTTON = "#convert-button";
@@ -15,12 +16,20 @@ const COPY_STATUS = "#copy-status";
 
 const read = (name) => Deno.readTextFileSync(new URL(name, import.meta.url));
 
+// ローカルのスクリプトだけを読み込む。スタイルシートは読み込まない。
+class ScriptLoader extends ResourceLoader {
+	fetch(url, { element }) {
+		if (element?.localName !== "script") return null;
+		return Promise.resolve(Buffer.from(read(url)));
+	}
+}
+
 async function openPage() {
-	const html = read("index.html").replace(
-		/<script src="([^"]+)"[^>]*><\/script>/g,
-		(_, src) => `<script>${read(src)}</script>`,
-	);
-	const { window } = new JSDOM(html, { runScripts: "dangerously" });
+	const { window } = new JSDOM(read("index.html"), {
+		url: new URL("index.html", import.meta.url).href,
+		runScripts: "dangerously",
+		resources: new ScriptLoader(),
+	});
 	await new Promise((resolve) => window.addEventListener("load", resolve));
 	return new Page(window);
 }
