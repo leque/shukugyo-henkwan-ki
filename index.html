@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,13 +10,13 @@
   <link rel="stylesheet" type="text/css" href="style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
-<body lang="ja">
+<body>
 <div class="all">
   <h1>熟語変換器</h1>
   <p>熟語を日本漢音の字音仮名遣いに変換します。字音は手動で選んでください。</p><hr>
   <div class="converter">
     <div>
-      <input type="text" id="source-text" value="日本漢音 熟語変換器" placeholder="熟語を入力してください" autocomplete="off" />
+      <input type="text" id="source-text" value="日本漢音 熟語変換器" placeholder="熟語を入力してください" aria-label="熟語" autocomplete="off" />
     </div>
     <div id="reading-choices"></div>
     <div id="result"></div>
@@ -26,7 +26,7 @@
     </div>
   </div>
   <hr>
-  <a href="https://github.com/leque/shukugyo-henkwan-ki">View on Github</a>
+  <a href="https://github.com/leque/shukugyo-henkwan-ki">View on GitHub</a>
 </div>
 </body>
 </html>
