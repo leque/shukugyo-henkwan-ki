@@ -3,7 +3,7 @@
 /**
  * 漢字1文字分の状態。
  * @typedef {object} CharacterState
- * @property {string} kanji 漢字1文字
+ * @property {string} kanji 漢字1文字。異体字セレクタが付いていれば、それも含む
  * @property {string[]} readings 音読みの候補。見つからなければ空配列
  * @property {string | null} selected 選択中の音読み。未選択なら null
  */
@@ -16,13 +16,22 @@
 // "正書法 熟語変換器" -> ["正書法", "熟語変換器"]
 function splitIntoWords(text)
 {
-	return text.match(/[\u4E00-\u9FFF\uF900-\uFAFF]+/g) ?? [];
+	// 互換漢字の多くは Unified_Ideograph に含まれないので、互換漢字のブロックを範囲で加える
+	return text.match(/(?:[\p{Unified_Ideograph}\uF900-\uFAFF\u{2F800}-\u{2FA1F}]\p{Variation_Selector}?)+/gu) ?? [];
+}
+
+// "熟語" -> ["熟", "語"]。異体字セレクタは直前の漢字に付けたままにする
+function splitIntoCharacters(word)
+{
+	return word.match(/.\p{Variation_Selector}?/gu);
 }
 
 function findReadings(kanji)
 {
+	// 異体字セレクタを外し、互換漢字を対応する統合漢字に置き換えてから探す
+	const normalized = kanji.replace(/\p{Variation_Selector}/u, "").normalize("NFC");
 	return readingTable
-		.filter(([, kanjiList]) => kanjiList.includes(kanji))
+		.filter(([, kanjiList]) => kanjiList.includes(normalized))
 		.map(([reading]) => reading);
 }
 
@@ -39,7 +48,7 @@ function findReadings(kanji)
 function createWordStates(text)
 {
 	return splitIntoWords(text).map((word) =>
-		word.split("").map((kanji) => {
+		splitIntoCharacters(word).map((kanji) => {
 			const readings = findReadings(kanji);
 			return { kanji, readings, selected: readings.length === 1 ? readings[0] : null };
 		})
