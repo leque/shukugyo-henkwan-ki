@@ -36,6 +36,11 @@ hr {
   margin: 20px;
 }
 
+.converter {
+  margin: 30px;
+  font-size: 1.2em;
+}
+
 #source-text {
   font-size: 1.2em;
   border-radius: 15px;
@@ -58,6 +63,8 @@ hr {
   cursor: pointer;
 }
 #convert-button:hover, #copy-button:hover { background-color: #eee; }
+
+#reading-choices { margin-top: 20px; }
 
 #result { margin-top: 30px; }
 
