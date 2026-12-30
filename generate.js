@@ -18,7 +18,7 @@ for await (const line of readable) {
 
 const grouped = [...Map.groupBy(result, x => x.reading)
       .entries()
-      .map(([reading, vs]) => [reading, vs.map(v => v.kanji)])];
+      .map(([reading, vs]) => [reading, [...new Set(vs.map(v => v.kanji))]])];
 
 console.log("var readingTable = ");
 console.log(JSON.stringify(grouped))
