@@ -18,7 +18,7 @@ deno run --allow-read generate.js 日本漢音廣韻全字表.csv > readings.js
 [Deno](https://deno.com/) で次を実行してください。初回だけ、テストで使う [jsdom](https://github.com/jsdom/jsdom) がダウンロードされます。
 
 ```sh
-deno test --allow-read --allow-env main_test.js
+deno test --allow-read --allow-env
 ```
 
 ## fork 元

@@ -1,4 +1,4 @@
-// 実行方法: deno test --allow-read --allow-env main_test.js
+// 実行方法: deno test --allow-read --allow-env
 // index.html をスクリプトごと jsdom で開き、画面の操作と表示を確かめる。
 import assert from "node:assert/strict";
 import { JSDOM } from "npm:jsdom@27";
