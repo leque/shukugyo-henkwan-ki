@@ -100,11 +100,11 @@ hr {
 }
 
 .reading-list { width:70px; text-align: center; }
-.reading { display:block; }
+.reading { display:block; white-space: nowrap; }
 .no-reading { font-size: 1.5em; }
 
 .radio { display: none; }
-.reading-text { font-size: 0.9em; }
+.reading-text { font-size: 0.72em; }
 .radio + .reading-text { 
   padding: 0px 7px;
   color: #999;
