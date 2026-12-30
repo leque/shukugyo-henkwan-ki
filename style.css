@@ -4,7 +4,7 @@
   overflow: auto;
   padding: 0px;
   color: #444;
-  font-size: 16px;
+  font-size: 100%;
   line-height: 1.5em;
   background-color: #eee;
 }
@@ -12,9 +12,9 @@
 .all {
   background-color: #fff;
   width: 70%;
-  margin: 30px auto;
-  padding: 50px 30px;
-  border-radius: 6px;
+  margin: 32px auto;
+  padding: 48px 32px;
+  border-radius: 8px;
   box-shadow:0px 2px 6px 0px #aaa;
 }
 
@@ -33,11 +33,11 @@ h1 { font-size: 2.5em; text-align: center;}
 hr {
   border:none;
   border-bottom: 1px solid #ccc;
-  margin: 20px;
+  margin: 24px;
 }
 
 .converter {
-  margin: 30px;
+  margin: 32px;
   font-size: 1.2em;
 }
 
@@ -45,8 +45,8 @@ hr {
   box-sizing: border-box;
   max-width: 100%;
   font-size: 1.2em;
-  border-radius: 15px;
-  padding: 3px 10px;
+  border-radius: 16px;
+  padding: 4px 12px;
   border: 2px solid #ccc;
   outline: none;
 }
@@ -60,17 +60,17 @@ hr {
   background-color: #fff;
   border: 1px solid #888;
   font: inherit;
-  padding: 3px 12px;
+  padding: 4px 12px;
   border-radius: 20px;
   cursor: pointer;
 }
 #copy-button:hover { background-color: #eee; }
 
-#reading-choices { margin-top: 20px; }
+#reading-choices { margin-top: 24px; }
 
-#result { margin-top: 30px; }
+#result { margin-top: 32px; }
 
-#copy-button { margin-top: 10px; }
+#copy-button { margin-top: 16px; }
 #copy-button:disabled {
   background-color: #fff;
   opacity: 0.4;
@@ -79,11 +79,11 @@ hr {
 
 #copy-status { font-size: 0.8em; }
 
-.character{ padding:3px; width:70px; }
+.character{ padding:4px; width:3.75em; }
 
 .word {
   overflow: hidden;
-  padding:10px;
+  padding:8px;
   
   display: flex;
   flex-direction: row;
@@ -92,21 +92,21 @@ hr {
 
 .kanji {
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   line-height: 1.2;
   font-size: 2.5em;
   font-family:"ヒラギノ明朝 ProN W6", "HiraMinProN-W6", "HG明朝E", "ＭＳ Ｐ明朝", "MS PMincho", "MS 明朝", serif;
   font-weight: bold;
 }
 
-.reading-list { width:70px; text-align: center; }
+.reading-list { text-align: center; }
 .reading { display:block; white-space: nowrap; }
 .no-reading { font-size: 1.5em; }
 
 .radio { display: none; }
 .reading-text { font-size: 0.72em; }
 .radio + .reading-text { 
-  padding: 0px 7px;
+  padding: 0px 8px;
   color: #999;
 }
 .radio:checked + .reading-text {
@@ -118,9 +118,9 @@ hr {
 @media (max-width: 600px) {
   .all {
     width: auto;
-    margin: 10px;
-    padding: 20px 10px;
+    margin: 8px;
+    padding: 24px 8px;
   }
 
-  .converter { margin: 20px 10px; }
+  .converter { margin: 24px 8px; }
 }
