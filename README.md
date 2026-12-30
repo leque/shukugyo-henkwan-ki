@@ -8,10 +8,10 @@
 [熟語変換器](https://leque.github.io/shukugyo-henkwan-ki/index.html)にアクセス、熟語を入れて「Henkwan」を押そう
 
 ## データの更新
-`zihom.js` は、CSV から `generate.js` で生成したファイルです。作り直すには、上記の CSV をこのフォルダーに置き（Git の管理対象外です）、[Deno](https://deno.com/) で次を実行してください。
+`readings.js` は、CSV から `generate.js` で生成したファイルです。作り直すには、上記の CSV をこのフォルダーに置き（Git の管理対象外です）、[Deno](https://deno.com/) で次を実行してください。
 
 ```sh
-deno run --allow-read generate.js 日本漢音廣韻全字表.csv > zihom.js
+deno run --allow-read generate.js 日本漢音廣韻全字表.csv > readings.js
 ```
 
 ## テスト

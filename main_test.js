@@ -3,13 +3,13 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "npm:jsdom@27";
 
-const INPUT = "#dat";
-const CONVERT_BUTTON = "#xenkwan";
-const WORD = "#res > .outer";
-const CHARACTER = ".box";
-const KANJI = ".kanzi";
-const READING = ".zihom";
-const RESULT = "#res2";
+const INPUT = "#source-text";
+const CONVERT_BUTTON = "#convert-button";
+const WORD = "#reading-choices > .word";
+const CHARACTER = ".character";
+const KANJI = ".kanji";
+const READING = ".reading";
+const RESULT = "#result";
 
 const read = (name) => Deno.readTextFileSync(new URL(name, import.meta.url));
 

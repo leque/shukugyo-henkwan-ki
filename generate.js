@@ -10,16 +10,16 @@ const result = [];
 let first = true;
 for await (const line of readable) {
     if (!first) {
-        const [zi, yomi] = line.split(",");
-        result.push({zi, yomi});
+        const [kanji, reading] = line.split(",");
+        result.push({kanji, reading});
     }
     first = false;
 }
 
-const grouped = [...Map.groupBy(result, x => x.yomi)
+const grouped = [...Map.groupBy(result, x => x.reading)
       .entries()
-      .map(([yomi, vs]) => [yomi, vs.map(v => v.zi)])];
+      .map(([reading, vs]) => [reading, vs.map(v => v.kanji)])];
 
-console.log("var zihom = ");
+console.log("var readingTable = ");
 console.log(JSON.stringify(grouped))
 console.log(";");

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>熟語変換器</title>
-  <script src="zihom.js" type="text/javascript"></script>
+  <script src="readings.js" type="text/javascript"></script>
   <script src="main.js"></script>
   <link rel="stylesheet" type="text/css" href="style.css">
   <link rel="stylesheet" href="http://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
@@ -15,12 +15,12 @@
   <div style="margin:30px; font-size:1.2em;">
     <div>
       <form id="form">
-      <input type="text" id="dat" value="日本漢音 熟語変換器" placeholder="熟語を入力してください" autocomplete="off" />
-      <a id="xenkwan">Henkwan <span class="ion-arrow-down-c"></span></a>
+      <input type="text" id="source-text" value="日本漢音 熟語変換器" placeholder="熟語を入力してください" autocomplete="off" />
+      <a id="convert-button">Henkwan <span class="ion-arrow-down-c"></span></a>
       </form>
     </div>
-    <div id="res" style="margin-top:20px;"></div>
-    <div id="res2"></div>
+    <div id="reading-choices" style="margin-top:20px;"></div>
+    <div id="result"></div>
   </div>
   <hr>
   <a href="https://github.com/leque/shukugyo-henkwan-ki">View on Github</a>
