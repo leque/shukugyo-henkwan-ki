@@ -1,0 +1,161 @@
+// 実行方法: deno test --allow-read --allow-env main_test.js
+// index.html をスクリプトごと jsdom で開き、画面の操作と表示を確かめる。
+import assert from "node:assert/strict";
+import { JSDOM } from "npm:jsdom@27";
+
+const INPUT = "#dat";
+const CONVERT_BUTTON = "#xenkwan";
+const WORD = "#res > .outer";
+const CHARACTER = ".box";
+const KANJI = ".kanzi";
+const READING = ".zihom";
+const RESULT = "#res2";
+
+const read = (name) => Deno.readTextFileSync(new URL(name, import.meta.url));
+
+async function openPage() {
+	const html = read("index.html").replace(
+		/<script src="([^"]+)"[^>]*><\/script>/g,
+		(_, src) => `<script>${read(src)}</script>`,
+	);
+	const { window } = new JSDOM(html, { runScripts: "dangerously" });
+	await new Promise((resolve) => window.addEventListener("load", resolve));
+	return new Page(window);
+}
+
+class Page {
+	constructor(window) {
+		this.window = window;
+		this.document = window.document;
+	}
+
+	all(selector, parent = this.document) {
+		return [...parent.querySelectorAll(selector)];
+	}
+
+	// 1文字入力したときと同じ順にイベントを起こす
+	type(text) {
+		const input = this.document.querySelector(INPUT);
+		input.value = text;
+		input.dispatchEvent(new this.window.Event("input", { bubbles: true }));
+		this.pressKey("a");
+	}
+
+	// 入力欄の内容が変わらないキー操作
+	pressKey(key) {
+		const input = this.document.querySelector(INPUT);
+		input.dispatchEvent(new this.window.KeyboardEvent("keyup", { key, bubbles: true }));
+	}
+
+	// [["漢字", ["音読み", ...]], ...] を熟語ごとに返す
+	choices() {
+		return this.all(WORD).map((word) =>
+			this.all(CHARACTER, word).map((character) => [
+				character.querySelector(KANJI).textContent,
+				this.all(READING, character).map((reading) => reading.textContent),
+			])
+		);
+	}
+
+	// 選択中の音読みを文字ごとに返す（未選択は null）
+	selected() {
+		return this.all(CHARACTER).map((character) =>
+			character.querySelector("input:checked")?.value ?? null
+		);
+	}
+
+	// index 番目の漢字の音読みを選ぶ
+	choose(index, reading) {
+		this.all(READING, this.all(CHARACTER)[index])
+			.find((element) => element.textContent === reading)
+			.click();
+	}
+
+	resultLines() {
+		return this.document.querySelector(RESULT).innerHTML.split("<br>").slice(0, -1);
+	}
+}
+Deno.test("開いた直後に、入力欄の初期値が変換されている", async () => {
+	const page = await openPage();
+	assert.deepEqual(page.choices().map((word) => word.map(([kanji]) => kanji).join("")), [
+		"日本漢音",
+		"熟語変換器",
+	]);
+	assert.deepEqual(page.resultLines(), [
+		"日本漢音 ジツホンカンイム",
+		"熟語変換器 シュクギョヘンクヮンキ",
+	]);
+});
+
+Deno.test("漢字以外の文字を区切りとして熟語に分ける", async () => {
+	const page = await openPage();
+	page.type("山 川、漢a字");
+	assert.deepEqual(page.resultLines(), ["山 サン", "川 セン", "漢 カン", "字 シ"]);
+});
+
+Deno.test("漢字がなければ何も表示しない", async () => {
+	const page = await openPage();
+	for (const text of ["", "abc かな", "々"]) {
+		page.type(text);
+		assert.deepEqual(page.choices(), []);
+		assert.deepEqual(page.resultLines(), []);
+	}
+});
+
+Deno.test("音読みが1つの漢字は、最初から選択されている", async () => {
+	const page = await openPage();
+	page.type("山川");
+	assert.deepEqual(page.choices(), [[["山", ["サン"]], ["川", ["セン"]]]]);
+	assert.deepEqual(page.selected(), ["サン", "セン"]);
+	assert.deepEqual(page.resultLines(), ["山川 サンセン"]);
+});
+
+Deno.test("音読みが複数ある漢字は、選ぶまで結果を表示しない", async () => {
+	const page = await openPage();
+	page.type("貿易");
+	assert.deepEqual(page.choices(), [[["貿", ["ボ"]], ["易", ["イ", "エキ"]]]]);
+	assert.deepEqual(page.selected(), ["ボ", null]);
+	assert.deepEqual(page.resultLines(), []);
+
+	page.choose(1, "エキ");
+	assert.deepEqual(page.selected(), ["ボ", "エキ"]);
+	assert.deepEqual(page.resultLines(), ["貿易 ボエキ"]);
+
+	page.choose(1, "イ");
+	assert.deepEqual(page.selected(), ["ボ", "イ"]);
+	assert.deepEqual(page.resultLines(), ["貿易 ボイ"]);
+});
+
+Deno.test("同じ漢字が続いても、音読みは別々に選べる", async () => {
+	const page = await openPage();
+	page.type("易易 易");
+	page.choose(0, "イ");
+	page.choose(1, "エキ");
+	assert.deepEqual(page.resultLines(), []);
+	page.choose(2, "イ");
+	assert.deepEqual(page.selected(), ["イ", "エキ", "イ"]);
+	assert.deepEqual(page.resultLines(), ["易易 イエキ", "易 イ"]);
+});
+
+Deno.test("音読みが見つからない漢字は顔文字を表示し、結果を表示しない", async () => {
+	const page = await openPage();
+	page.type("峠 山");
+	assert.deepEqual(page.choices(), [[["峠", []]], [["山", ["サン"]]]]);
+	assert.match(page.document.querySelector(CHARACTER).textContent, /\(´・ω・`\)/);
+	assert.deepEqual(page.resultLines(), []);
+});
+
+Deno.test("変換ボタンと Enter でも変換する", async () => {
+	const page = await openPage();
+	const input = page.document.querySelector(INPUT);
+
+	input.value = "山";
+	page.document.querySelector(CONVERT_BUTTON).click();
+	assert.deepEqual(page.resultLines(), ["山 サン"]);
+
+	input.value = "川";
+	const submit = new page.window.Event("submit", { bubbles: true, cancelable: true });
+	page.document.querySelector("form").dispatchEvent(submit);
+	assert.deepEqual(page.resultLines(), ["川 セン"]);
+	assert.equal(submit.defaultPrevented, true);
+});

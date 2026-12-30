@@ -14,5 +14,12 @@
 deno run --allow-read generate.js 日本漢音廣韻全字表.csv > zihom.js
 ```
 
+## テスト
+[Deno](https://deno.com/) で次を実行してください。初回だけ、テストで使う [jsdom](https://github.com/jsdom/jsdom) がダウンロードされます。
+
+```sh
+deno test --allow-read --allow-env main_test.js
+```
+
 ## fork 元
 [sozysozbot/Zyukugo-xenkwan-ki](https://github.com/sozysozbot/Zyukugo-xenkwan-ki) を元に改変したものです。ライセンスは [LICENSE](LICENSE) を参照してください。
