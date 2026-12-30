@@ -6,7 +6,7 @@ function $(id) { return document.getElementById(id); }
 function ready()
 {
 	$("form").onsubmit=(function(){main(); return false;});
-	$("source-text").onkeyup = main;
+	$("source-text").oninput = main;
 	$("convert-button").onclick = main;
 	main();
 }

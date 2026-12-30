@@ -159,3 +159,12 @@ Deno.test("変換ボタンと Enter でも変換する", async () => {
 	assert.deepEqual(page.resultLines(), ["川 セン"]);
 	assert.equal(submit.defaultPrevented, true);
 });
+
+Deno.test("音読みを選んだ後に矢印キーなどを押しても、選択は消えない", async () => {
+	const page = await openPage();
+	page.type("貿易");
+	page.choose(1, "エキ");
+	for (const key of ["ArrowLeft", "ArrowRight", "Shift", "Tab"]) page.pressKey(key);
+	assert.deepEqual(page.selected(), ["ボ", "エキ"]);
+	assert.deepEqual(page.resultLines(), ["貿易 ボエキ"]);
+});
