@@ -167,11 +167,11 @@ Deno.test("同じ漢字が続いても、音読みは別々に選べる", async 
 	assert.deepEqual(page.resultLines(), ["易易 イエキ", "易 イ"]);
 });
 
-Deno.test("音読みが見つからない漢字は顔文字を表示し、結果を表示しない", async () => {
+Deno.test("音読みが見つからない漢字は 😞 を表示し、結果を表示しない", async () => {
 	const page = await openPage();
 	page.type("峠 山");
 	assert.deepEqual(page.choices(), [[["峠", []]], [["山", ["サン"]]]]);
-	assert.match(page.document.querySelector(CHARACTER).textContent, /\(´・ω・`\)/);
+	assert.match(page.document.querySelector(CHARACTER).textContent, /😞/);
 	assert.deepEqual(page.resultLines(), []);
 });
 

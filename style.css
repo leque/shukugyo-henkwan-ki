@@ -94,7 +94,7 @@ hr {
 
 .reading-list { width:70px; text-align: center; }
 .reading { display:block; }
-.no-reading { white-space: nowrap; font-size: 80%; }
+.no-reading { font-size: 1.5em; }
 
 .radio { display: none; }
 .reading-text { font-size: 0.9em; }

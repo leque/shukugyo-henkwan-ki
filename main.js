@@ -46,7 +46,7 @@ function renderWord(wordState, wordIndex)
 function renderReadings(characterState, radioName)
 {
 	if (characterState.readings.length === 0)
-		return [createElement("span", "no-reading", "(´・ω・`)")];
+		return [createElement("span", "no-reading", "😞")];
 
 	return characterState.readings.map((reading) => {
 		const radioElement = createElement("input", "radio");
