@@ -1,5 +1,3 @@
-!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');
-
 var GLOBAL_INFO = {};
 
 
@@ -10,7 +8,6 @@ function ready()
 	$("form").onsubmit=(function(){main(); return false;});
 	$("dat").onkeyup = main;
 	$("xenkwan").onclick = main;
-	$("temsaku_xuheu").onclick = kagsin;
 	main();
 }
 
@@ -100,27 +97,11 @@ function kagsin()
 {
 	var str = generate_str();
 	if(str){
-		removeShareButton();
-		createShareButton(str
-		+ "#segsyoxafu " 
-		+ ($("temsaku_xuheu").checked ? "#temsaku" : "") 
-		+ "\n");
 		$("res2").innerHTML = str.replace(/\n/g, "<br>");
 	} else {
-		removeShareButton();
 		$("res2").innerHTML = "";
 	}
 }
-
-function createShareButton(text){
-	$('tweet').innerHTML = "";
-	twttr.widgets.createShareButton(
-	'https://sozysozbot.github.io/Zyukugo-xenkwan-ki/index.html',
-	$('tweet'),
-	{ text: text });
-}
-
-function removeShareButton(){$('tweet').innerHTML=""}
 
 function generate_str(){
 	var res = "";
