@@ -49,9 +49,7 @@ function xenkwanki_segseg(num,hanzis)
 			var index = num + '_' + i;
 			var info = search(k);
 			
-			if(info.length == 1)
-				res += '<div class="kanzi"><ruby><rb>' + k + '</rb><rt id="box_' + index + '">' + zihom_to_gendaikana(info[0]) + '</rt></ruby>'  +'</div>';
-			else res += '<div class="kanzi"><ruby><rb>' + k + '</rb><rt id="box_' + index + '"></rt></ruby>'  +'</div>';
+			res += '<div class="kanzi">' + k + '</div>';
 			res += '<div class="zihomlist">';
 			
 			if(info.length == 1) {
@@ -87,7 +85,6 @@ function textToArr(text)
 
 function ev(id, zihom)
 {
-	$(id).innerHTML = zihom_to_gendaikana(zihom);
 	GLOBAL_INFO[id] = zihom;
 
 	kagsin();
